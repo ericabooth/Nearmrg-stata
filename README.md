@@ -9,7 +9,8 @@
 - **Distance Calculation**: Optionally save the absolute difference between matched values.
 - **Flexible Naming**: Supports different variable names in master and using datasets.
 - **Standard Merge Integration**: Passes all standard `merge` options (like `keepusing`, `update`, `replace`).
-
+- Planned: frames integration. Geo/spatial distance match on proximity.
+  
 ## Installation
 You can install `nearmrg` directly from GitHub in Stata:
 ```stata
