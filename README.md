@@ -14,7 +14,8 @@
 ## Installation
 You can install `nearmrg` directly from GitHub in Stata:
 ```stata
-net install nearmrg, from("https://raw.githubusercontent.com/ericbooth/nearmrg-stata/master/")
+net install nearmrg, from("https://raw.githubusercontent.com/ericabooth/nearmrg-stata/main/") replace force
+help nearmrg
 ```
 
 ## Syntax
@@ -55,6 +56,6 @@ nearmrg person_id using "events.dta", nearvar(date = event_date) lower limit(30)
 ## Authors
 **Eric A. Booth**  
 eric.a.booth@gmail.com  
-[https://github.com/ericbooth/nearmrg-stata](https://github.com/ericbooth/nearmrg-stata)
+[https://github.com/ericabooth/nearmrg-stata](https://github.com/ericabooth/nearmrg-stata)
 
 *Original package co-authored by Michael Blasnik and Katherine Smith (2003). Eric Booth took over and rewrote the package starting in 2010.*
