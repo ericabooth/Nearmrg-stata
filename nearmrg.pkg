@@ -11,7 +11,7 @@ d limit() caps how far a match may reach; distance() records how far it did.
 d Master and using variables may carry different names, and all standard merge
 d options (keepusing, update, replace) pass through.
 d
-d Requires: Stata 16.0 or newer
+d Requires: Stata 11.0 or newer
 d
 d Author: Eric A. Booth, Sr Researcher, Texas 2036
 d Support: eric.a.booth@gmail.com
@@ -19,7 +19,7 @@ d
 d Original package co-authored by Michael Blasnik and Katherine Smith (2003);
 d taken over and rewritten by Eric A. Booth beginning in 2010.
 d
-d Distribution-Date: 20260725
+d Distribution-Date: 20260730
 d
 f nearmrg.ado
 f nearmrg.sthlp

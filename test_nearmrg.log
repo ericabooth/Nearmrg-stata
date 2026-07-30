@@ -62,7 +62,7 @@ Running /Users/ebooth/Documents/Stata/profile.do ...
 . tempfile U
 
 . save `U'
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000001 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000001 saved
     as .dta format
 
 . 
@@ -79,7 +79,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000001 saved
   6. end
 
 . nearmrg using `U', nearvar(x) genmatch(gm) distance(d)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000003 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000003 saved
     as .dta format
 (5 missing values generated)
 (5 missing values generated)
@@ -88,7 +88,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000003 saved
 (0 real changes made)
 (0 real changes made)
 (3 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000003 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000003 saved
     as .dta format
 
     Result                      Number of obs
@@ -130,7 +130,7 @@ Matched: 5 out of 5 observations.
 . tempfile U2
 
 . save `U2'
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000002 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000002 saved
     as .dta format
 
 . 
@@ -143,7 +143,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000002 saved
   2. end
 
 . nearmrg using `U2', nearvar(x) genmatch(gm) nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 (1 missing value generated)
 (1 missing value generated)
@@ -152,7 +152,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
 (0 real changes made)
 (0 real changes made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 
     Result                      Number of obs
@@ -180,7 +180,7 @@ Matched: 1 out of 1 observations.
   2. end
 
 . nearmrg using `U2', nearvar(x) genmatch(gm) roundup nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 (1 missing value generated)
 (1 missing value generated)
@@ -189,7 +189,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
 (0 real changes made)
 (0 real changes made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 
     Result                      Number of obs
@@ -221,7 +221,7 @@ Matched: 1 out of 1 observations.
   4. end
 
 . nearmrg using `U2', nearvar(x) genmatch(gm) lower
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 (3 missing values generated)
 (3 missing values generated)
@@ -229,7 +229,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
 (3 real changes made)
 (1 missing value generated)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 
     Result                      Number of obs
@@ -262,7 +262,7 @@ Matched: 2 out of 4 observations.
   4. end
 
 . nearmrg using `U2', nearvar(x) genmatch(gm) upper
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 (3 missing values generated)
 (3 missing values generated)
@@ -270,7 +270,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
 (2 real changes made)
 (1 missing value generated)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 
     Result                      Number of obs
@@ -304,7 +304,7 @@ Matched: 2 out of 4 observations.
   4. end
 
 . nearmrg using `U2', nearvar(x) genmatch(gm) limit(5)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 (3 missing values generated)
 (3 missing values generated)
@@ -314,7 +314,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
 (0 real changes made)
 (1 real change made, 1 to missing)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 
     Result                      Number of obs
@@ -349,7 +349,7 @@ Matched: 2 out of 4 observations.
 . tempfile U3
 
 . save `U3'
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000003 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000003 saved
     as .dta format
 
 . 
@@ -363,7 +363,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000003 saved
   3. end
 
 . nearmrg using `U3', nearvar(x=z) genmatch(gm) nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 (2 missing values generated)
 (2 missing values generated)
@@ -372,7 +372,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
 (0 real changes made)
 (0 real changes made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 
     Result                      Number of obs
@@ -404,7 +404,7 @@ Matched: 2 out of 2 observations.
   2. end
 
 . nearmrg using `U3', nearvar(x = z) genmatch(gm) nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 (1 missing value generated)
 (1 missing value generated)
@@ -413,7 +413,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
 (0 real changes made)
 (0 real changes made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 
     Result                      Number of obs
@@ -442,7 +442,7 @@ Matched: 1 out of 1 observations.
   2. end
 
 . nearmrg using `U3', nearvar(x=z) nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 (1 missing value generated)
 (1 missing value generated)
@@ -451,7 +451,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
 (0 real changes made)
 (0 real changes made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 
     Result                      Number of obs
@@ -489,7 +489,7 @@ Matched: 1 out of 1 observations.
 . tempfile U4
 
 . save `U4'
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000004 saved
     as .dta format
 
 . 
@@ -503,7 +503,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000004 saved
   3. end
 
 . nearmrg g using `U4', nearvar(x=z) genmatch(gm) nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000006 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000006 saved
     as .dta format
 (2 missing values generated)
 (2 missing values generated)
@@ -512,7 +512,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000006 saved
 (0 real changes made)
 (0 real changes made)
 (4 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000006 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000006 saved
     as .dta format
 
     Result                      Number of obs
@@ -564,7 +564,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//nearmrg test dir/using
   2. end
 
 . nearmrg using "`sdir'/using data.dta", nearvar(x) genmatch(gm) nokeep
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000006 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000006 saved
     as .dta format
 (1 missing value generated)
 (1 missing value generated)
@@ -573,7 +573,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000006 saved
 (0 real changes made)
 (0 real changes made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000006 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000006 saved
     as .dta format
 
     Result                      Number of obs
@@ -610,13 +610,13 @@ Matched: 1 out of 1 observations.
 (10 real changes made)
 
 . save `using'
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000005 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000005 saved
     as .dta format
 
 . restore
 
 . nearmrg using `using', nearvar(price) genmatch(p_matched) distance(diff)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000008 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000008 saved
     as .dta format
 (1978 automobile data)
 (74 missing values generated)
@@ -626,7 +626,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000008 saved
 (0 real changes made)
 (0 real changes made)
 (10 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000008 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000008 saved
     as .dta format
 (label origin already defined)
 
@@ -651,7 +651,7 @@ Matched: 74 out of 74 observations.
 (1978 automobile data)
 
 . nearmrg foreign using `using', nearvar(price) limit(50)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000008 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000008 saved
     as .dta format
 (1978 automobile data)
 (label origin already defined)
@@ -664,7 +664,7 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000008 saved
 (0 real changes made)
 (30 real changes made, 30 to missing)
 (10 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000008 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000008 saved
     as .dta format
 (label origin already defined)
 
@@ -699,7 +699,7 @@ Matched: 22 out of 75 observations.
 . tempfile other
 
 . save `other'
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000007 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000007 saved
     as .dta format
 
 . clear
@@ -712,14 +712,14 @@ file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000007 saved
   3. end
 
 . nearmrg using "`other'", nearvar(date = event_date) lower
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000009 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000009 saved
     as .dta format
 (2 missing values generated)
 (2 missing values generated)
 (2 real changes made)
 (1 real change made)
 (2 observations deleted)
-file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St96788.000009 saved
+file /var/folders/m5/kjpsn7r16wv1n3ndj6xvb70m0000gn/T//St99035.000009 saved
     as .dta format
 
     Result                      Number of obs
