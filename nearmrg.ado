@@ -1,5 +1,5 @@
 *! nearmrg.ado - performs nearest match merges of nearvar within exact matches of optional varlist
-*! version 3.0.0 E Booth Feb2024
+*! version 3.0.1 E Booth Jul2026 (fix: using-file load/merge quoting; nearvar(m=u) parse; tie-break direction)
 *! Performs nearest neighbor matching for merging datasets.
 
 program define nearmrg
@@ -8,13 +8,20 @@ program define nearmrg
         Nearvar(string) [TYPE(str)] ///
         [LIMit(real -1) GENMATCH(str) LOWer UPper ROundup DISTance(str) NOKEEP * ]
 
-    // Parse Nearvar: support nearvar = using_nearvar
-    gettoken m_nearvar u_nearvar : nearvar, parse("=")
-    if "`u_nearvar'" == "=" {
-        gettoken eq u_nearvar : u_nearvar, parse("=")
+    // Parse Nearvar: support nearvar(master_var[=using_var])
+    local nvspec : subinstr local nearvar " " "", all
+    local eqpos = strpos("`nvspec'", "=")
+    if `eqpos' > 0 {
+        local m_nearvar = substr("`nvspec'", 1, `eqpos' - 1)
+        local u_nearvar = substr("`nvspec'", `eqpos' + 1, .)
     }
     else {
-        local u_nearvar `m_nearvar'
+        local m_nearvar `nvspec'
+        local u_nearvar `nvspec'
+    }
+    if "`m_nearvar'" == "" | "`u_nearvar'" == "" | strpos("`u_nearvar'", "=") > 0 {
+        di as err "nearvar() must be specified as nearvar(master_var) or nearvar(master_var=using_var)"
+        exit 198
     }
     confirm numeric var `m_nearvar'
     
@@ -33,7 +40,9 @@ program define nearmrg
     if "`genmatch'" != "" confirm new var `genmatch'
     if "`distance'" != "" confirm new var `distance'
 
-    local eq_op = cond("`roundup'" == "", "<", "<=")
+    // <= makes distance ties resolve to `last' (the lower value) by default;
+    // roundup uses < so ties fall through to `next' (the higher value)
+    local eq_op = cond("`roundup'" == "", "<=", "<")
 
     // Setup variables
     tempvar order mrg gen dist_tmp hold
@@ -53,7 +62,7 @@ program define nearmrg
         save `master_work'
         
         // Load using data
-        use `fullvars_u' `using', clear
+        use `fullvars_u' using "`using'", clear
         confirm numeric var `u_nearvar'
         
         // Ensure uniqueness for m:1 logic if required
@@ -70,7 +79,9 @@ program define nearmrg
         // Prepare using for lookup
         tempvar is_using
         gen byte `is_using' = 1
-        rename `u_nearvar' `m_nearvar' // temporary rename to match master for lookup
+        if "`u_nearvar'" != "`m_nearvar'" {
+            rename `u_nearvar' `m_nearvar' // temporary rename to match master for lookup
+        }
         
         append using `master_work'
         sort `varlist' `m_nearvar' `is_using'
@@ -123,7 +134,7 @@ program define nearmrg
     rename `gen' `u_nearvar'
     
     // Perform the actual merge
-    merge `type' `varlist' `u_nearvar' using `using', `options'
+    merge `type' `varlist' `u_nearvar' using "`using'", `options'
     
     // Handle results
     if "`genmatch'" != "" {
