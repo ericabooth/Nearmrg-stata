@@ -1,5 +1,6 @@
 *! nearmrg.ado - performs nearest match merges of nearvar within exact matches of optional varlist
-*! version 3.0.1 E Booth Jul2026 (fix: using-file load/merge quoting; nearvar(m=u) parse; tie-break direction)
+*! version 3.0.2 E Booth Nov2026 (fix: missing nearvar values never match; unmatched master rows no longer merge onto missing-key using rows)
+*  version 3.0.1 E Booth Jul2026 (fix: using-file load/merge quoting; nearvar(m=u) parse; tie-break direction)
 *! Performs nearest neighbor matching for merging datasets.
 
 program define nearmrg
@@ -46,6 +47,7 @@ program define nearmrg
 
     // Setup variables
     tempvar order mrg gen dist_tmp hold
+    tempfile using_nomiss
     gen double `order' = _n
     
     local fullvars_m `varlist' `m_nearvar'
@@ -64,7 +66,18 @@ program define nearmrg
         // Load using data
         use `fullvars_u' using "`using'", clear
         confirm numeric var `u_nearvar'
-        
+
+        // A missing nearvar (. or .a-.z) is never a match candidate.  Drop
+        // those using rows from the lookup, and remember to drop them from
+        // the final merge too: an unmatched master row carries a missing
+        // match key, and merge would otherwise pair it with such a row.
+        qui count if missing(`u_nearvar')
+        local n_umiss = r(N)
+        if `n_umiss' > 0 {
+            di as txt "(`n_umiss' using observation(s) with missing `u_nearvar' excluded; they cannot be matched)"
+            qui drop if missing(`u_nearvar')
+        }
+
         // Ensure uniqueness for m:1 logic if required
         sort `fullvars_u'
         cap isid `fullvars_u'
@@ -109,6 +122,9 @@ program define nearmrg
             replace `gen' = `next' if mi(`last')
         }
         
+        // A master row with a missing nearvar has no nearest value
+        replace `gen' = . if missing(`m_nearvar')
+
         // Apply limit if specified
         if `limit' != -1 {
             replace `gen' = . if abs(`m_nearvar' - `gen') > `limit'
@@ -133,8 +149,19 @@ program define nearmrg
     rename `m_nearvar' `hold'
     rename `gen' `u_nearvar'
     
-    // Perform the actual merge
-    merge `type' `varlist' `u_nearvar' using "`using'", `options'
+    // Perform the actual merge (against a copy without missing-key rows
+    // when the using file has any; see above)
+    if `n_umiss' > 0 {
+        preserve
+            qui use "`using'", clear
+            qui drop if missing(`u_nearvar')
+            qui save `using_nomiss'
+        restore
+        merge `type' `varlist' `u_nearvar' using `using_nomiss', `options'
+    }
+    else {
+        merge `type' `varlist' `u_nearvar' using "`using'", `options'
+    }
     
     // Handle results
     if "`genmatch'" != "" {

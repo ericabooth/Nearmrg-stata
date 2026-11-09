@@ -34,6 +34,12 @@ nearmrg [exact_match_vars] using filename, nearvar(master_var [=using_var]) [opt
 - `type()`: Merge type (default is `m:1`).
 - `nokeep`: Drop master observations that don't find a match.
 
+### Missing values
+A missing `nearvar` (`.` or `.a`-`.z`) never takes part in a match. Master observations with a missing value stay unmatched (`_merge==1`). Using observations with a missing value are left out of the merge, so they do not appear in the result, even as `_merge==2`.
+
+## Changes
+- **3.0.2 (Nov 2026):** Missing `nearvar` values no longer match. Before this fix, a master row with a missing value was matched to the largest (or smallest) using value in its group. A master row with no valid match (beyond `limit()`, or no candidate under `lower`/`upper`) was merged onto any using row whose `nearvar` was missing and reported as `_merge==3`.
+
 ## Examples
 
 ### 1. Match on Nearest Price

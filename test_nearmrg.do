@@ -207,4 +207,84 @@ sort id
 assert v == 1 & _merge == 3 if id == 1
 assert v == 2 & _merge == 3 if id == 2
 
+* --- (9) missing nearvar values never match (v3.0.2) ----------------------
+* master rows with ., .a in nearvar stay unmatched under default, lower, upper
+clear
+input k uv w
+1 10 100
+1 20 200
+end
+tempfile U9
+save `U9'
+clear
+input id k mv
+1 1 .
+2 1 .a
+3 1 12
+4 1 18
+end
+tempfile M9
+save `M9'
+foreach dir in "" lower upper roundup {
+    use `M9', clear
+    nearmrg k using `U9', nearvar(mv=uv) genmatch(gm) distance(dd) keep(master match) `dir'
+    sort id
+    assert _N == 4
+    assert mi(gm) & mi(dd) & mi(w) & _merge == 1 if inlist(id, 1, 2)
+    assert _merge == 3 if inlist(id, 3, 4)
+}
+
+* using rows with a missing nearvar are never matched, and unmatched
+* master rows (limit exceeded, no lower/upper candidate) do not merge onto them
+clear
+input x y
+20 200
+30 300
+. 999
+.a 998
+end
+tempfile U10
+save `U10'
+
+clear
+input id x
+1 22
+2 90
+end
+nearmrg using `U10', nearvar(x) genmatch(gm) limit(5)
+sort id
+assert gm == 20 & y == 200 & _merge == 3 if id == 1
+assert mi(gm) & mi(y) & _merge == 1 if id == 2
+assert y != 999 & y != 998
+
+clear
+input id x
+1 1000000
+end
+nearmrg using `U10', nearvar(x) genmatch(gm) upper
+assert mi(gm) & mi(y) & _merge == 1 if id == 1
+
+clear
+input id x
+1 22
+2 32
+3 42
+end
+nearmrg using `U10', nearvar(x) genmatch(gm) limit(3) nokeep
+assert _N == 2
+assert inlist(y, 200, 300)
+
+* a master row with a missing nearvar is not matched to a missing-key using row
+clear
+input id x
+1 .
+2 .a
+3 29
+end
+nearmrg using `U10', nearvar(x) genmatch(gm) keep(master match)
+sort id
+assert _N == 3
+assert mi(y) & _merge == 1 if inlist(id, 1, 2)
+assert gm == 30 & y == 300 & _merge == 3 if id == 3
+
 di as res "ALL TESTS PASSED"

@@ -1,5 +1,5 @@
 {smcl}
-{* Feb 2024} {...}
+{* Nov 2026 version 3.0.2} {...}
 {hline}
 help for {hi:nearmrg}
 {hline}
@@ -25,6 +25,8 @@ where {it:nearvar_spec} is {it:master_var} [{cmd:=}{it:using_var}].
 {p}{cmd:nearmrg} performs nearest match merging of two datasets on the values of the numeric variable {it:nearvar}. It is particularly useful for matching datasets where the merge key is not exact, such as dates, times, or rounded measurements. {p_end}
 
 {p}The command finds the closest value in the using dataset for each observation in the master dataset, optionally within subsets defined by {it:varlist} (exact match variables). Once the nearest match is identified, it performs a standard Stata {help merge}. {p_end}
+
+{p}Missing values of {it:nearvar} ({cmd:.} and {cmd:.a}-{cmd:.z}) never match. Master observations with a missing {it:nearvar} remain unmatched ({cmd:_merge==1}). Using observations with a missing {it:nearvar} are excluded from the merge, so they do not appear in the result, not even as {cmd:_merge==2}. {p_end}
 
 
 {title:Options}
@@ -67,6 +69,11 @@ where {it:nearvar_spec} is {it:master_var} [{cmd:=}{it:using_var}].
 
 {p 4 8 2}3. Different variable names in master and using:{p_end}
 {p 8 12 2}{cmd:. nearmrg using "other_data.dta", nearvar(date = event_date) lower}{p_end}
+
+
+{title:Changes}
+
+{p 4 4 2}3.0.2 (Nov 2026): missing values of {it:nearvar} no longer match. Earlier versions matched a missing master value to the largest (or smallest) using value, and merged master rows with no valid match onto using rows with a missing {it:nearvar}.{p_end}
 
 
 {title:Author}
