@@ -1,5 +1,5 @@
 {smcl}
-{* Nov 2026 version 3.0.2} {...}
+{* version 3.0.3 09nov2026}{...}
 {hline}
 help for {hi:nearmrg}
 {hline}
@@ -41,15 +41,19 @@ where {it:nearvar_spec} is {it:master_var} [{cmd:=}{it:using_var}].
 
 {p 0 4}{cmdab:ro:undup} breaks distance ties by selecting the higher value. By default, ties are broken by selecting the lower value. {p_end}
 
+{p 0 4}Only one of {cmd:lower}, {cmd:upper}, and {cmd:roundup} may be specified. {p_end}
+
 {p 0 4}{cmdab:dist:ance(}{it:newvarname}{cmd:)} creates a new variable containing the absolute difference between the master value and the matched using value. {p_end}
 
-{p 0 4}{cmdab:g:enmatch(}{it:newvarname}{cmd:)} creates a new variable in the master dataset containing the specific value from the using dataset that was matched. {p_end}
+{p 0 4}{cmd:genmatch(}{it:newvarname}{cmd:)} creates a new variable in the master dataset containing the specific value from the using dataset that was matched. {p_end}
 
-{p 0 4}{cmdab:type:(}{it:mergetype}{cmd:)} specifies the type of merge (1:1, m:1, 1:m, or m:m). The default is {cmd:m:1}. {p_end}
+{p 0 4}{cmd:type(}{it:mergetype}{cmd:)} specifies the type of merge (1:1, m:1, 1:m, or m:m). The default is {cmd:m:1}. {p_end}
 
-{p 0 4}{cmdab:nokeep} drops observations from the master dataset that do not find a match in the using dataset (equivalent to keeping only {cmd:_merge==3}). {p_end}
+{p 0 4}{cmd:nokeep} drops observations that did not find a match, keeping only matched master observations ({cmd:_merge} 3, or 4 and 5 with {cmd:update}). {p_end}
 
-{p 0 4}{it:mergeoptions} allows any standard {help merge} options (e.g., {cmd:keepusing()}, {cmd:update}, {cmd:replace}). {p_end}
+{p 0 4}{it:mergeoptions} allows any standard {help merge} options (e.g., {cmd:keepusing()}, {cmd:update}, {cmd:replace}, {cmd:keep()}). {cmd:generate(}{it:newvar}{cmd:)} names the merge-result variable instead of {cmd:_merge}, and {cmd:nogenerate} leaves it out. Spell {cmd:genmatch()} in full: {cmd:gen()} is merge's {cmd:generate()}. {p_end}
+
+{p 4 4 2}The merge-result variable ({cmd:_merge} unless {cmd:generate()} or {cmd:nogenerate} is given) must not already exist. If the merge itself fails, for example because of a bad merge option or a uniqueness failure under {cmd:type(1:1)}, the master data are left unchanged. {cmd:nearmrg} ends with a line reporting how many master observations were matched. {p_end}
 
 
 {title:Examples}
@@ -60,18 +64,21 @@ where {it:nearvar_spec} is {it:master_var} [{cmd:=}{it:using_var}].
 {p 8 12 2}{cmd:. preserve}{p_end}
 {p 8 12 2}{cmd:. keep if _n <= 10}{p_end}
 {p 8 12 2}{cmd:. replace price = price + 10}{p_end}
-{p 8 12 2}{cmd:. save `using'}{p_end}
+{p 8 12 2}{cmd:. save "`using'"}{p_end}
 {p 8 12 2}{cmd:. restore}{p_end}
-{p 8 12 2}{cmd:. nearmrg using `using', nearvar(price) genmatch(p_matched) distance(diff)}{p_end}
+{p 8 12 2}{cmd:. nearmrg using "`using'", nearvar(price) genmatch(p_matched) distance(diff)}{p_end}
 
-{p 4 8 2}2. Nearest match within categories (exact match on foreign):{p_end}
-{p 8 12 2}{cmd:. nearmrg foreign using `using', nearvar(price) limit(50)}{p_end}
+{p 4 8 2}2. Nearest match within categories (exact match on foreign), starting again from the full data:{p_end}
+{p 8 12 2}{cmd:. sysuse auto, clear}{p_end}
+{p 8 12 2}{cmd:. nearmrg foreign using "`using'", nearvar(price) limit(50)}{p_end}
 
 {p 4 8 2}3. Different variable names in master and using:{p_end}
 {p 8 12 2}{cmd:. nearmrg using "other_data.dta", nearvar(date = event_date) lower}{p_end}
 
 
 {title:Changes}
+
+{p 4 4 2}3.0.3 (Nov 2026): runs when the temporary-file folder has a space in its name. Merge's {cmd:generate()} and {cmd:nogenerate} now work (they used to fail with "_merge not found" after the merge). A failed merge leaves the master data unchanged; before, the near variable was left renamed. The lookup runs quietly, and the closing line counts matched master observations out of all master observations (using-only rows are no longer counted). {cmd:nokeep} keeps {cmd:update}'s matched codes 4 and 5. The help no longer shows an abbreviation for {cmd:genmatch()}, which never had one.{p_end}
 
 {p 4 4 2}3.0.2 (Nov 2026): missing values of {it:nearvar} no longer match. Earlier versions matched a missing master value to the largest (or smallest) using value, and merged master rows with no valid match onto using rows with a missing {it:nearvar}.{p_end}
 
@@ -80,7 +87,7 @@ where {it:nearvar_spec} is {it:master_var} [{cmd:=}{it:using_var}].
 
 {p 4 4 2}Eric A. Booth{p_end}
 {p 4 4 2}eric.a.booth@gmail.com{p_end}
-{p 4 4 2}https://github.com/ericbooth/nearmrg-stata{p_end}
+{p 4 4 2}{browse "https://github.com/ericabooth/Nearmrg-stata"}{p_end}
 
 {title:Also See}
 

@@ -13,7 +13,7 @@ input x y
 40 400
 end
 tempfile U
-save `U'
+save "`U'"
 
 clear
 input id x
@@ -23,7 +23,7 @@ input id x
 4 47
 5 100
 end
-nearmrg using `U', nearvar(x) genmatch(gm) distance(d)
+nearmrg using "`U'", nearvar(x) genmatch(gm) distance(d)
 sort id
 assert _N == 5
 assert _merge == 3
@@ -40,20 +40,20 @@ input x
 30
 end
 tempfile U2
-save `U2'
+save "`U2'"
 
 clear
 input id x
 1 25
 end
-nearmrg using `U2', nearvar(x) genmatch(gm) nokeep
+nearmrg using "`U2'", nearvar(x) genmatch(gm) nokeep
 assert _N == 1 & gm == 20
 
 clear
 input id x
 1 25
 end
-nearmrg using `U2', nearvar(x) genmatch(gm) roundup nokeep
+nearmrg using "`U2'", nearvar(x) genmatch(gm) roundup nokeep
 assert _N == 1 & gm == 30
 
 * --- (3) lower/upper: directional match, equal value counts, no-candidate
@@ -64,7 +64,7 @@ input id x
 2 15
 3 20
 end
-nearmrg using `U2', nearvar(x) genmatch(gm) lower
+nearmrg using "`U2'", nearvar(x) genmatch(gm) lower
 assert gm == 20 & _merge == 3 if id == 1
 assert mi(gm)   & _merge == 1 if id == 2
 assert gm == 20 & _merge == 3 if id == 3
@@ -75,7 +75,7 @@ input id x
 2 35
 3 30
 end
-nearmrg using `U2', nearvar(x) genmatch(gm) upper
+nearmrg using "`U2'", nearvar(x) genmatch(gm) upper
 assert gm == 30 & _merge == 3 if id == 1
 assert mi(gm)   & _merge == 1 if id == 2
 assert gm == 30 & _merge == 3 if id == 3
@@ -87,7 +87,7 @@ input id x
 2 50
 3 25
 end
-nearmrg using `U2', nearvar(x) genmatch(gm) limit(5)
+nearmrg using "`U2'", nearvar(x) genmatch(gm) limit(5)
 assert gm == 20 & _merge == 3 if id == 1
 assert mi(gm)   & _merge == 1 if id == 2
 assert gm == 20 & _merge == 3 if id == 3
@@ -99,14 +99,14 @@ input z y
 30 300
 end
 tempfile U3
-save `U3'
+save "`U3'"
 
 clear
 input id x
 1 22
 2 29
 end
-nearmrg using `U3', nearvar(x=z) genmatch(gm) nokeep
+nearmrg using "`U3'", nearvar(x=z) genmatch(gm) nokeep
 sort id
 assert _N == 2
 assert x == 22 & gm == 20 & y == 200 if id == 1
@@ -117,7 +117,7 @@ clear
 input id x
 1 22
 end
-nearmrg using `U3', nearvar(x = z) genmatch(gm) nokeep
+nearmrg using "`U3'", nearvar(x = z) genmatch(gm) nokeep
 assert gm == 20 & y == 200
 
 * without genmatch(), the using-side nearvar is dropped from the result
@@ -125,7 +125,7 @@ clear
 input id x
 1 22
 end
-nearmrg using `U3', nearvar(x=z) nokeep
+nearmrg using "`U3'", nearvar(x=z) nokeep
 assert x == 22 & y == 200
 capture confirm variable z
 assert _rc != 0
@@ -139,14 +139,14 @@ input g z
 2 60
 end
 tempfile U4
-save `U4'
+save "`U4'"
 
 clear
 input id g x
 1 1 25
 2 2 25
 end
-nearmrg g using `U4', nearvar(x=z) genmatch(gm) nokeep
+nearmrg g using "`U4'", nearvar(x=z) genmatch(gm) nokeep
 sort id
 assert gm == 38 if id == 1
 assert gm == 24 if id == 2
@@ -175,16 +175,16 @@ tempfile using
 preserve
 keep if _n <= 10
 replace price = price + 10
-save `using'
+save "`using'"
 restore
-nearmrg using `using', nearvar(price) genmatch(p_matched) distance(diff)
+nearmrg using "`using'", nearvar(price) genmatch(p_matched) distance(diff)
 quietly count if _merge == 3
 assert r(N) > 0
 confirm numeric variable p_matched diff
 
 * Example 2 (master reloaded; example 1 left _merge etc. in memory)
 sysuse auto, clear
-nearmrg foreign using `using', nearvar(price) limit(50)
+nearmrg foreign using "`using'", nearvar(price) limit(50)
 quietly count if _merge == 3
 assert r(N) > 0
 
@@ -196,7 +196,7 @@ input event_date v
 200 2
 end
 tempfile other
-save `other'
+save "`other'"
 clear
 input id date
 1 150
@@ -215,7 +215,7 @@ input k uv w
 1 20 200
 end
 tempfile U9
-save `U9'
+save "`U9'"
 clear
 input id k mv
 1 1 .
@@ -224,10 +224,10 @@ input id k mv
 4 1 18
 end
 tempfile M9
-save `M9'
+save "`M9'"
 foreach dir in "" lower upper roundup {
-    use `M9', clear
-    nearmrg k using `U9', nearvar(mv=uv) genmatch(gm) distance(dd) keep(master match) `dir'
+    use "`M9'", clear
+    nearmrg k using "`U9'", nearvar(mv=uv) genmatch(gm) distance(dd) keep(master match) `dir'
     sort id
     assert _N == 4
     assert mi(gm) & mi(dd) & mi(w) & _merge == 1 if inlist(id, 1, 2)
@@ -244,14 +244,14 @@ input x y
 .a 998
 end
 tempfile U10
-save `U10'
+save "`U10'"
 
 clear
 input id x
 1 22
 2 90
 end
-nearmrg using `U10', nearvar(x) genmatch(gm) limit(5)
+nearmrg using "`U10'", nearvar(x) genmatch(gm) limit(5)
 sort id
 assert gm == 20 & y == 200 & _merge == 3 if id == 1
 assert mi(gm) & mi(y) & _merge == 1 if id == 2
@@ -261,7 +261,7 @@ clear
 input id x
 1 1000000
 end
-nearmrg using `U10', nearvar(x) genmatch(gm) upper
+nearmrg using "`U10'", nearvar(x) genmatch(gm) upper
 assert mi(gm) & mi(y) & _merge == 1 if id == 1
 
 clear
@@ -270,7 +270,7 @@ input id x
 2 32
 3 42
 end
-nearmrg using `U10', nearvar(x) genmatch(gm) limit(3) nokeep
+nearmrg using "`U10'", nearvar(x) genmatch(gm) limit(3) nokeep
 assert _N == 2
 assert inlist(y, 200, 300)
 
@@ -281,10 +281,73 @@ input id x
 2 .a
 3 29
 end
-nearmrg using `U10', nearvar(x) genmatch(gm) keep(master match)
+nearmrg using "`U10'", nearvar(x) genmatch(gm) keep(master match)
 sort id
 assert _N == 3
 assert mi(y) & _merge == 1 if inlist(id, 1, 2)
 assert gm == 30 & y == 300 & _merge == 3 if id == 3
+
+* --- (10) v3.0.3: merge's generate()/nogenerate, failure leaves data intact,
+*          master-row report -------------------------------------------------
+clear
+input x y
+20 200
+30 300
+40 400
+end
+tempfile U11
+save "`U11'"
+clear
+input id x
+1 22
+2 90
+end
+tempfile M11
+save "`M11'"
+nearmrg using "`U11'", nearvar(x) genmatch(gm) nogenerate
+confirm variable gm y
+capture confirm variable _merge
+assert _rc != 0
+use "`M11'", clear
+nearmrg using "`U11'", nearvar(x) genmatch(gm) generate(mm) limit(5)
+sort id
+assert mm == 3 if id == 1
+assert mm == 1 if id == 2
+capture confirm variable _merge
+assert _rc != 0
+use "`M11'", clear
+nearmrg using "`U11'", nearvar(x) genmatch(gm) limit(5) nokeep nogenerate
+assert _N == 1 & gm == 20
+* generate() and nogenerate together are refused before the data change
+use "`M11'", clear
+capture noisily nearmrg using "`U11'", nearvar(x) generate(mm) nogenerate
+assert _rc == 198
+cf _all using "`M11'"
+* an existing _merge is refused before the data change
+use "`M11'", clear
+gen _merge = 1
+capture noisily nearmrg using "`U11'", nearvar(x) genmatch(gm)
+assert _rc == 110
+drop _merge
+cf _all using "`M11'"
+* a merge failure (bad passthrough option, 1:1 uniqueness) restores the data
+use "`M11'", clear
+capture noisily nearmrg using "`U11'", nearvar(x) genmatch(gm) distance(dd) notanoption
+assert _rc != 0
+cf _all using "`M11'"
+clear
+input id x
+1 22
+2 23
+end
+tempfile M12
+save "`M12'"
+capture noisily nearmrg using "`U11'", nearvar(x) genmatch(gm) type(1:1)
+assert _rc != 0
+cf _all using "`M12'"
+* the report counts master rows only
+use "`M11'", clear
+nearmrg using "`U11'", nearvar(x) limit(5)
+assert _N == 4
 
 di as res "ALL TESTS PASSED"
