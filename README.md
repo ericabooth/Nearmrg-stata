@@ -12,7 +12,12 @@
 - Planned: frames integration. Geo/spatial distance match on proximity.
   
 ## Installation
-You can install `nearmrg` directly from GitHub in Stata:
+```stata
+ssc install nearmrg
+```
+
+To install the development version from this repository instead:
+
 ```stata
 net install nearmrg, from("https://raw.githubusercontent.com/ericabooth/Nearmrg-stata/main/") replace force
 discard
