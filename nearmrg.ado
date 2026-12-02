@@ -2,6 +2,10 @@
 *! version 3.0.3 E Booth Nov2026 (fix: tempfile paths quoted; merge's generate()/nogenerate honored; data left intact when the merge fails; lookup runs quietly; report counts master rows)
 *  version 3.0.2 E Booth Nov2026 (fix: missing nearvar values never match; unmatched master rows no longer merge onto missing-key using rows)
 *  version 3.0.1 E Booth Jul2026 (fix: using-file load/merge quoting; nearvar(m=u) parse; tie-break direction)
+*  version 2.1.1 E Booth Jan2011
+*  version 2.1.0 E Booth Oct2011
+*  version 2.0.2 M Blasnik, K Smith Mar08
+*  version 2.0.1 M Blasnik Sep03
 *! Performs nearest neighbor matching for merging datasets.
 
 program define nearmrg

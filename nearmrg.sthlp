@@ -1,5 +1,5 @@
 {smcl}
-{* version 3.0.3 09nov2026}{...}
+{* version 3.0.3 02dec2026}{...}
 {hline}
 help for {hi:nearmrg}
 {hline}
@@ -88,6 +88,14 @@ where {it:nearvar_spec} is {it:master_var} [{cmd:=}{it:using_var}].
 {p 4 4 2}Eric A. Booth{p_end}
 {p 4 4 2}eric.a.booth@gmail.com{p_end}
 {p 4 4 2}{browse "https://github.com/ericabooth/Nearmrg-stata"}{p_end}
+
+
+{title:Original authors}
+
+{p 4 4 2}The original {cmd:nearmrg} package appeared in 2003 and was co-authored by
+Michael Blasnik (M Blasnik & Associates) and Katherine Smith (Clinical
+Epidemiology and Biostatistics Unit, Murdoch Childrens Research Institute).{p_end}
+
 
 {title:Also See}
 
